@@ -27,11 +27,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"bmad-automate/internal/claude"
-	"bmad-automate/internal/config"
-	"bmad-automate/internal/output"
-	"bmad-automate/internal/status"
-	"bmad-automate/internal/workflow"
+	"github.com/edouard-claude/bmad_automated/internal/claude"
+	"github.com/edouard-claude/bmad_automated/internal/config"
+	"github.com/edouard-claude/bmad_automated/internal/output"
+	"github.com/edouard-claude/bmad_automated/internal/status"
+	"github.com/edouard-claude/bmad_automated/internal/workflow"
 )
 
 // WorkflowRunner is the interface for executing development workflows.
@@ -59,6 +59,10 @@ type WorkflowRunner interface {
 // The production implementation is [status.Reader], which parses the YAML
 // file at _bmad-output/implementation-artifacts/sprint-status.yaml.
 type StatusReader interface {
+	// Read returns the complete sprint status containing all story statuses.
+	// Returns an error if the file cannot be read or parsed.
+	Read() (*status.SprintStatus, error)
+
 	// GetStoryStatus returns the current status of the given story key.
 	// Returns an error if the story key is not found or the file cannot be read.
 	GetStoryStatus(storyKey string) (status.Status, error)
@@ -178,6 +182,7 @@ story creation, development, code review, and git operations.`,
 		newQueueCommand(app),
 		newEpicCommand(app),
 		newRawCommand(app),
+		newStatusCommand(app),
 	)
 
 	return rootCmd

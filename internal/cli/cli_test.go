@@ -8,11 +8,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"bmad-automate/internal/claude"
-	"bmad-automate/internal/config"
-	"bmad-automate/internal/output"
-	"bmad-automate/internal/status"
-	"bmad-automate/internal/workflow"
+	"github.com/edouard-claude/bmad_automated/internal/claude"
+	"github.com/edouard-claude/bmad_automated/internal/config"
+	"github.com/edouard-claude/bmad_automated/internal/output"
+	"github.com/edouard-claude/bmad_automated/internal/status"
+	"github.com/edouard-claude/bmad_automated/internal/workflow"
 )
 
 func setupTestApp() *App {
@@ -72,6 +72,7 @@ func TestNewRootCommand_HasAllSubcommands(t *testing.T) {
 		"run",
 		"queue",
 		"raw",
+		"status",
 	}
 
 	commands := rootCmd.Commands()
@@ -163,7 +164,7 @@ func TestQueueCommand(t *testing.T) {
 	app := setupTestApp()
 	cmd := newQueueCommand(app)
 
-	assert.Equal(t, "queue <story-key> [story-key...]", cmd.Use)
+	assert.Equal(t, "queue <story-key|status> [story-key...]", cmd.Use)
 	assert.NotEmpty(t, cmd.Short)
 	assert.NotEmpty(t, cmd.Long)
 
