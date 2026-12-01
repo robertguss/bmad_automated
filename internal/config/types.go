@@ -47,6 +47,11 @@ type WorkflowConfig struct {
 	// Use {{.StoryKey}} to reference the story key.
 	// Example: "Work on story: {{.StoryKey}}"
 	PromptTemplate string `mapstructure:"prompt_template"`
+
+	// Model is the optional Claude model to use for this workflow.
+	// If empty, uses the default model configured in Claude CLI.
+	// Example: "claude-sonnet-4-20250514"
+	Model string `mapstructure:"model"`
 }
 
 // FullCycleConfig defines the steps for a full development cycle.

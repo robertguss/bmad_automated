@@ -7,6 +7,7 @@ workflows:
 
   code-review:
     prompt_template: "/bmad:bmm:workflows:code-review - Review story: {{.StoryKey}}. When presenting fix options, always choose to auto-fix all issues immediately. Do not wait for user input."
+    model: claude-sonnet-4-5-20250929
 
   git-commit:
     prompt_template: "Commit all changes for story {{.StoryKey}} with a descriptive commit message following conventional commits format. Then push to the current branch. Do not ask questions."
